@@ -1,0 +1,28 @@
+---
+// A school photo with WebP srcset. Paths are relative (img/…) so the demo works from a sub-folder.
+interface Props {
+  name: string;          // file prefix in public/img
+  widths: number[];      // available widths, ascending
+  width: number;         // intrinsic size of the largest file (for aspect ratio, CLS 0)
+  height: number;
+  alt: string;
+  sizes: string;
+  priority?: boolean;    // LCP image: eager + fetchpriority=high
+  class?: string;
+}
+const { name, widths, width, height, alt, sizes, priority = false, class: cls } = Astro.props;
+const srcset = widths.map((w) => `img/${name}-${w}.webp ${w}w`).join(", ");
+const fallback = `img/${name}-${widths[widths.length - 1]}.webp`;
+---
+<img
+  class={cls}
+  src={fallback}
+  srcset={srcset}
+  sizes={sizes}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={priority ? "eager" : "lazy"}
+  decoding={priority ? "sync" : "async"}
+  fetchpriority={priority ? "high" : "auto"}
+/>

@@ -1,0 +1,47 @@
+---
+// Title page: frontispiece photo on the left, title on the right (a book spread). Mobile: title and buttons first.
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+import Icon from "../Icon.astro";
+import { school } from "../../data/school";
+---
+<Section id="hero" class="hero" label="Титульна сторінка">
+  <div class="hero__spread container">
+    <figure class="hero__frontis">
+      <Photo
+        name="frontis"
+        widths={[400, 480]}
+        width={480}
+        height={600}
+        sizes="(min-width: 1024px) 34vw, (min-width: 640px) 60vw, 100vw"
+        alt="Учениця Ерудиту в шкільній формі з розгорнутою книжкою в класі"
+        priority
+      />
+      <figcaption class="caption">Книгочитання: щонайменше 500 сторінок за чверть</figcaption>
+    </figure>
+
+    <div class="hero__title">
+      <h1 class="hero__h1" data-rec="R-002,SE-R001,WA-R003">
+        Школа Ерудит&nbsp;— класична освіта у&nbsp;Львові для 1–11&nbsp;класів
+      </h1>
+      <span class="ink-rule" aria-hidden="true"></span>
+      <p class="hero__lead" data-rec="R-002">
+        Приватна загальноосвітня школа, де щодня носять форму, здають телефони перед уроками і читають щонайменше 500&nbsp;сторінок за чверть.
+      </p>
+      <div class="hero__actions" data-rec="R-001,GA-R004,MA-R005">
+        <a class="btn btn--primary btn--lg" href={school.tel}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--line btn--lg" href={school.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+      <dl class="hero__imprint" data-rec="R-001">
+        <div>
+          <dt>Офіс працює</dt>
+          <dd>{school.days}, {school.hours}</dd>
+        </div>
+        <div>
+          <dt>Адреса</dt>
+          <dd><a class="link" href={school.map} rel="noopener" target="_blank">{school.city}, {school.street}</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</Section>

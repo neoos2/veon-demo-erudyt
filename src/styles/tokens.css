@@ -1,0 +1,57 @@
+/* Hallmark · shape: long-document chapters with a page margin · genre: editorial · theme: custom · job: join · idea: "Головна зверстана як добре видана шкільна книжка: титульний аркуш, глави, примітки на полях, алфавітний покажчик сіл і вихідні дані" · vibe: "classic school book, ink on white, calm"
+ * paper: #FFFFFF · accent: #0089F7 · display: Alegreya · body: Rubik · hero: book spread, frontispiece photo left, title page right with H1, one sentence, call and Telegram · nav: sticky white bar, logo, 6 items, phone button; mobile burger and bottom call bar · footer: colophon «вихідні дані» on light blue · imagery: client photos · signature: reading scale in the page margin, «Прочитано N з 500»
+ * surface: absolute · axes: white/Alegreya/brand-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, source photos are low resolution (780 px), so photos stay at modest sizes and typography carries chapters */
+/* Hallmark · waive 7b · --color-bg and --color-on-ink are #FFFFFF · pure white is the school brand paper from its own CSS (C-016), approved in concept.md, light blue #CEE2F7 carries the tint */
+/* Hallmark · waive 44c · the frontispiece photo and the title page share one top line on the book spread · a printed title page starts level with its frontispiece, so the H1 aligns to the photo top, not to its centre */
+/* Hallmark · waive 59 · chapters sit inside the book grid with 104 to 128 px top padding · the 81 px reading is the colophon to the thin footer line, which belong together as one imprint */
+/* Client design tokens from design/concept.md (veon-concept: colors #002D72, #CEE2F7, #0089F7, #FFFFFF, #5C677D; fonts Alegreya, Rubik). */
+:root {
+  /* Colour: ink (brand dark blue), page, light-blue surface, accent only for non-text UI, muted text only on white */
+  --color-bg: #FFFFFF;
+  --color-text: #002D72;
+  --color-ink: #002D72;
+  --color-surface: #CEE2F7;
+  --color-accent: #0089F7;
+  --color-muted: #5C677D;
+  --color-on-ink: #FFFFFF;
+
+  /* Type */
+  --font-display: "Alegreya", Georgia, "Times New Roman", serif;
+  --font-body: "Rubik", system-ui, sans-serif;
+  --fs-note: 0.875rem;                                   /* 14 */
+  --fs-body: 1.125rem;                                   /* 18 */
+  --fs-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem); /* 19 to 22 */
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);     /* 22 to 28 */
+  --fs-h2: clamp(2rem, 1.45rem + 1.9vw, 2.75rem);        /* 32 to 44 */
+  --fs-h1: clamp(2.5rem, 1.55rem + 3.4vw, 4.5rem);       /* 40 to 72 */
+  --fs-display: clamp(8rem, 3rem + 14vw, 15rem);         /* «500»: 128 to 240 */
+  --lh-text: 1.6;
+  --lh-head: 1.08;
+
+  /* Space: 8 px rhythm */
+  --s-1: 0.5rem;   /* 8 */
+  --s-2: 1rem;     /* 16 */
+  --s-3: 1.5rem;   /* 24 */
+  --s-4: 2.5rem;   /* 40 */
+  --s-5: 4rem;     /* 64 */
+  --s-6: 6.5rem;   /* 104 */
+  --s-chapter: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --space: clamp(1.5rem, 0.6rem + 3vw, 4rem); /* page side padding 24 / 40 / 64 */
+  --container: 1240px;
+  --margin-col: 12.5rem; /* page margin with running head and reading scale, >= 1024 */
+
+  /* Shape */
+  --radius: 6px;
+  --rule: 1px;
+  --btn-h: 3rem;
+  --header-h: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 450ms;
+  --dur-fast: 200ms;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 4.75rem; }
+}

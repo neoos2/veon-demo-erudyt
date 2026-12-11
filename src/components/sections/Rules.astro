@@ -1,0 +1,44 @@
+---
+// Chapter «Правила»: the dark-blue tip-in. Each rule is one sentence from C-010.
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+import FutureLink from "../FutureLink.astro";
+
+const rules = [
+  { n: 1, title: "Форма", text: "Шкільна форма щодня; в 11 класі — щодня, крім п’ятниці." },
+  { n: 2, title: "Телефони і годинники", text: "Телефони й смарт-годинники здаються перед уроками; вилучений телефон лишається в школі до кінця навчального року." },
+  { n: 3, title: "Без батьківських чатів", text: "Батьківських чатів і зборів немає; батьків просять не писати вчителям." },
+  { n: 4, title: "Зовнішній вигляд", text: "Без жуйки, фарбованого волосся і пірсингу; дівчатам можна одну пару сережок." },
+];
+---
+<Section id="pravyla" class="chapter rules" rec="R-005" label="Правила школи">
+  <div class="rules__inner">
+    <div class="rules__head">
+      <h2 class="h2">Правила школи</h2>
+      <blockquote class="epigraph">
+        <p>«Ми не женемось за сучасними модними тенденціями».</p>
+        <footer>Школа Ерудит</footer>
+      </blockquote>
+      <p class="rules__lead">Правила написані прямо, щоб їх можна було прочитати до першої зустрічі: комусь вони підійдуть ідеально, комусь — ні.</p>
+    </div>
+
+    <figure class="rules__photo">
+      <Photo name="forma" widths={[400, 594]} width={594} height={800} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 40vw, 60vw" alt="Учень Ерудиту в шкільній формі з логотипом школи" />
+      <figcaption class="caption caption--on-ink">Шкільна форма — щодня</figcaption>
+    </figure>
+
+    <ol class="rules__list">
+      {rules.map((r, i) => (
+        <li class="rule" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <span class="rule__num" aria-hidden="true">§&nbsp;{r.n}</span>
+          <h3 class="rule__title"><span class="visually-hidden">Параграф {r.n}. </span>{r.title}</h3>
+          <p class="rule__text">{r.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="rules__more">
+      <FutureLink class="future future--on-ink" note="Розділ у розробці">Усі правила школи</FutureLink>
+    </p>
+  </div>
+</Section>

@@ -1,0 +1,32 @@
+---
+// «Вартість і вступ»: honest «price on request» (C-005), what to write in the message, real channels. No form.
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { school } from "../../data/school";
+---
+<Section id="vstup" class="chapter admission" rec="R-003,GA-R005,MA-R006" label="Вартість і вступ">
+  <div class="admission__grid">
+    <div class="admission__text">
+      <h2 class="h2">Вартість і вступ</h2>
+      <p class="lead">Вартість навчання школа називає особисто, на сайті її не публікують. Підвіз уже входить у неї.</p>
+      <p class="admission__hours">Офіс працює {school.days}, {school.hours}.</p>
+      <p class="admission__more"><FutureLink class="future" note="Розділ у розробці">Порядок вступу і документи</FutureLink></p>
+    </div>
+
+    <div class="letter">
+      <h3 class="h3">Що написати в повідомленні</h3>
+      <ol class="letter__list">
+        <li>Клас, у який вступає дитина</li>
+        <li>Село або район, звідки їхати до школи</li>
+        <li>Зручний час для зустрічі в школі</li>
+      </ol>
+      <div class="letter__actions">
+        <a class="btn btn--primary" href={school.tel}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--line" href={school.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Telegram</a>
+        <a class="btn btn--line" href={school.whatsapp} rel="noopener" target="_blank"><Icon name="whatsapp" />WhatsApp</a>
+        <a class="btn btn--line" href={school.mailMeeting}><Icon name="mail" />Записатися листом</a>
+      </div>
+    </div>
+  </div>
+</Section>

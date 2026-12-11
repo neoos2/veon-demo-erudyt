@@ -1,0 +1,58 @@
+---
+// Chapter «Підвіз»: three facts (C-006), the school bus photo and an alphabetical index of 16 villages.
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { school, villages } from "../../data/school";
+
+// Group by first letter, like the index at the back of a book.
+const groups = villages.reduce<Record<string, string[]>>((acc, v) => {
+  const letter = v[0];
+  (acc[letter] ||= []).push(v);
+  return acc;
+}, {});
+const PREVIEW = 6; // shown on phones before «Показати всі 16 сіл»
+let counter = 0;
+---
+<Section id="pidviz" class="chapter transport" label="Підвіз">
+  <header class="chapter__head">
+    <h2 class="h2">Безкоштовний підвіз із 16 сіл</h2>
+  </header>
+
+  <div class="transport__top">
+    <ul class="facts">
+      <li class="fact"><span class="fact__big">≈ 20</span><span class="fact__text">шкільних автобусів у Львові та передмісті</span></li>
+      <li class="fact"><span class="fact__big fact__big--word">Безкоштовно</span><span class="fact__text">підвіз уже входить у вартість навчання</span></li>
+      <li class="fact"><span class="fact__big">16:00</span><span class="fact__text">додому — після останнього уроку</span></li>
+    </ul>
+    <figure class="transport__photo">
+      <Photo name="avtobus" widths={[640, 1024, 1389]} width={1389} height={948} sizes="(min-width: 1024px) 44vw, 100vw" alt="Білий мікроавтобус з написом «Школа Ерудит» біля будинку школи" />
+      <figcaption class="caption">Шкільний автобус Ерудиту</figcaption>
+    </figure>
+  </div>
+
+  <div class="index bleed" data-index>
+    <h3 class="h3 index__title">Покажчик сіл</h3>
+    <ul class="index__list" id="village-index">
+      {Object.entries(groups).map(([letter, list]) => (
+        <li class={counter >= PREVIEW ? "index__group index__group--more" : "index__group"}>
+          <span class="index__letter" aria-hidden="true">{letter}</span>
+          <ul class="index__items">
+            {list.map((v) => {
+              counter += 1;
+              return <li class={counter > PREVIEW ? "index__item index__item--more" : "index__item"}>{v}</li>;
+            })}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    <button class="index__toggle btn btn--line" type="button" aria-expanded="false" aria-controls="village-index" hidden>
+      Показати всі 16 сіл
+    </button>
+    <p class="index__ask">
+      Вашого села немає в покажчику? <a class="link" href={school.telegram} rel="noopener" target="_blank"><Icon name="telegram" size={18} />Запитайте школу в Telegram</a>
+    </p>
+    <p class="index__more"><FutureLink class="future" note="Розділ у розробці">Маршрути і зупинки автобусів</FutureLink></p>
+  </div>
+</Section>

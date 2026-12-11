@@ -1,0 +1,32 @@
+---
+// Illustrated tip-in «Тиждень в Ерудиті»: one large photo and three smaller ones, each with a fact caption (C-007, C-008).
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+---
+<Section id="povsiakdennia" class="chapter week" label="Тиждень в Ерудиті">
+  <header class="chapter__head">
+    <h2 class="h2">Тиждень в Ерудиті</h2>
+    <p class="lead">Окрім уроків: оркестр, власна кухня, п’ятничні виїзди, мистецтво, бадмінтон і шахи.</p>
+  </header>
+
+  <figure class="plate plate--wide bleed">
+    <Photo name="orkestr" widths={[768, 1280, 1920]} width={1920} height={1080} sizes="(min-width: 1024px) 80vw, 100vw" alt="Учні Ерудиту грають на трубах і баритоні на репетиції духового оркестру з керівником" />
+    <figcaption class="caption">Духовий оркестр. Попередні навички гри не потрібні — достатньо бажання.</figcaption>
+  </figure>
+
+  <div class="plates">
+    <figure class="plate plate--tall">
+      <Photo name="kukhnia" widths={[480, 810]} width={810} height={1080} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Учні обідають у світлій шкільній їдальні з великими вікнами" />
+      <figcaption class="caption">Власна кухня: свіжа їжа щодня.</figcaption>
+    </figure>
+    <figure class="plate plate--a">
+      <Photo name="ekskursii" widths={[480, 800]} width={800} height={800} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 45vw, 100vw" alt="Учні Ерудиту в залі музею з арковим склепінням під час екскурсії" />
+      <figcaption class="caption">Щоп’ятниці — екскурсії: театр, опера, концерти, музеї, виставки, кіно, майстер-класи.</figcaption>
+    </figure>
+    <figure class="plate plate--b">
+      <Photo name="mystetstvo" widths={[480, 800]} width={800} height={800} sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 100vw" alt="Учні Ерудиту зі своїми картинами в класі мистецтва" />
+      <figcaption class="caption">Образотворче мистецтво — разом з історією мистецтва, архітектури й музики.</figcaption>
+    </figure>
+    <p class="week__also">Також у тижні — бадмінтон і шахи.</p>
+  </div>
+</Section>

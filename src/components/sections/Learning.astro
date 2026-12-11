@@ -1,0 +1,61 @@
+---
+// Chapter «Навчання»: the number 500 as the chapter's illustration (C-009), three languages and a table of contents by grade (C-004).
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+import FutureLink from "../FutureLink.astro";
+
+const contents = [
+  { name: "Загальноосвітні предмети за програмою", grades: "1–11" },
+  { name: "Курс користувача комп’ютера", grades: "3–11" },
+  { name: "Риторика", grades: "9–11" },
+  { name: "БУФТ: бізнес, управління, фінанси, технології", grades: "10–11" },
+  { name: "Правила дорожнього руху", grades: "10–11" },
+];
+---
+<Section id="navchannia" class="chapter learning" label="Навчання і читання">
+  <header class="chapter__head">
+    <h2 class="h2">Навчання і читання</h2>
+    <p class="lead">Класи з&nbsp;1 по&nbsp;11. Три мови і читання, за яке ставлять оцінку.</p>
+  </header>
+
+  <div class="reading">
+    <p class="reading__number" aria-hidden="true">500</p>
+    <div class="reading__text">
+      <p class="reading__claim"><span class="visually-hidden">500 </span>сторінок — щонайменше стільки кожен учень читає за чверть.</p>
+      <ul class="notes">
+        <li>Оцінка за читання стоїть у табелі й дипломі.</li>
+        <li>Старші класи читають англійською — понад 120 сторінок — і польською.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="learning__grid">
+    <div class="languages">
+      <h3 class="h3">Мови</h3>
+      <ul class="languages__list">
+        <li><span class="languages__name">Українська</span></li>
+        <li><span class="languages__name">Англійська</span><span class="languages__note">розмовна і переклад</span></li>
+        <li><span class="languages__name">Польська</span></li>
+      </ul>
+    </div>
+
+    <div class="toc">
+      <h3 class="h3">Зміст за класами</h3>
+      <ol class="toc__list">
+        {contents.map((c) => (
+          <li class="toc__row">
+            <span class="toc__name">{c.name}</span>
+            <span class="toc__dots" aria-hidden="true"></span>
+            <span class="toc__grades"><span class="visually-hidden">класи </span>{c.grades}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="toc__more"><FutureLink class="future" note="Розділ у розробці">Усі предмети за класами</FutureLink></p>
+    </div>
+  </div>
+
+  <figure class="learning__photo">
+    <Photo name="kruhlyi-stil" widths={[480, 780]} width={780} height={601} sizes="(min-width: 1024px) 46vw, 100vw" alt="Старшокласники Ерудиту з учителькою за великим круглим столом у класі" />
+    <figcaption class="caption">Урок за круглим столом</figcaption>
+  </figure>
+</Section>

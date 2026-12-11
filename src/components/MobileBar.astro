@@ -1,0 +1,9 @@
+---
+// Persistent bottom bar on phones: call and Telegram (R-001).
+import Icon from "./Icon.astro";
+import { school } from "../data/school";
+---
+<div class="mobile-bar" data-rec="R-001,GA-R004,MA-R005">
+  <a class="btn btn--primary" href={school.tel}><Icon name="phone" />Зателефонувати</a>
+  <a class="btn btn--line" href={school.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Telegram</a>
+</div>

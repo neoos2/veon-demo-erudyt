@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { school } from "../data/school";
+const note = "Розділ у розробці";
+---
+<header class="site-header">
+  <div class="site-header__bar container">
+    <a class="site-header__logo" href="#top" aria-label="Школа Ерудит — на початок сторінки">
+      <img src="logo.svg" width="255" height="50" alt="Школа Ерудит" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle__lines" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Меню</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню" data-rec="R-006,WA-R006">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#pravyla">Правила</a></li>
+        <li><a class="site-nav__link" href="#navchannia">Навчання</a></li>
+        <li><a class="site-nav__link" href="#pidviz">Підвіз</a></li>
+        <li><a class="site-nav__link" href="#vstup">Вартість і вступ</a></li>
+        <li><FutureLink class="site-nav__link site-nav__future" note={note}>Блог</FutureLink></li>
+        <li><a class="site-nav__link" href="#kontakty">Контакти</a></li>
+      </ul>
+      <div class="site-nav__contacts">
+        <a class="btn btn--primary btn--block" href={school.tel}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--line btn--block" href={school.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </nav>
+    <a class="btn btn--primary site-header__call" href={school.tel} data-rec="R-001">
+      <Icon name="phone" />
+      <span>{school.phone}</span>
+    </a>
+  </div>
+</header>

@@ -1,0 +1,18 @@
+---
+// The page margin (desktop >= 1024 px): running head with the current chapter and the reading scale (signature).
+// The scale is decorative (aria-hidden); the note under it is a fact (C-009). Hidden on phones.
+import { chapters } from "../data/school";
+---
+<aside class="margin" aria-label="Поле сторінки">
+  <p class="margin__note">500 сторінок — стільки учень Ерудиту читає за чверть.</p>
+  <div class="margin__inner">
+    <p class="margin__head" aria-hidden="true">
+      <span class="margin__num" data-runhead-num>{chapters[1].num}</span>
+      <span class="margin__title" data-runhead-title>{chapters[1].title}</span>
+    </p>
+    <div class="scale" aria-hidden="true">
+      <span class="scale__track"><span class="scale__fill" data-scale-fill></span></span>
+      <span class="scale__count">Прочитано <span data-scale-count>0</span> з 500</span>
+    </div>
+  </div>
+</aside>

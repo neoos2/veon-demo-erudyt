@@ -1,0 +1,45 @@
+---
+// «Вихідні дані»: contacts set like a book colophon (C-001…C-003, socials).
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { school } from "../../data/school";
+---
+<Section id="kontakty" class="colophon" label="Контакти школи">
+  <div class="container colophon__inner">
+    <h2 class="h2 colophon__title">Контакти школи</h2>
+
+    <div class="colophon__cols">
+      <div class="colophon__col">
+        <p class="colophon__name">{school.name}</p>
+        <p>Приватна загальноосвітня школа, <span class="nowrap">1–11 класи</span>.</p>
+        <p>Ліцензія {school.licence} Міністерства освіти і науки України.</p>
+        <p><FutureLink class="future future--on-surface" note="Розділ у розробці">Звіт про надходження і використання коштів</FutureLink></p>
+      </div>
+
+      <div class="colophon__col">
+        <h3 class="colophon__label">Адреса і години</h3>
+        <p><a class="link" href={school.map} rel="noopener" target="_blank"><Icon name="pin" size={18} />{school.city}, {school.street}</a></p>
+        <p>Офіс: {school.days}, {school.hours}</p>
+      </div>
+
+      <div class="colophon__col">
+        <h3 class="colophon__label">Зв’язок</h3>
+        <ul class="colophon__links">
+          <li><a class="link" href={school.tel}><Icon name="phone" size={18} />{school.phone}</a></li>
+          <li><a class="link" href={`mailto:${school.email}`}><Icon name="mail" size={18} />{school.email}</a></li>
+          <li><a class="link" href={school.telegram} rel="noopener" target="_blank"><Icon name="telegram" size={18} />Telegram</a></li>
+          <li><a class="link" href={school.whatsapp} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} />WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="colophon__col">
+        <h3 class="colophon__label">Соцмережі</h3>
+        <ul class="colophon__links" data-rec="SM-R011">
+          <li><a class="link" href={school.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={18} />Instagram</a></li>
+          <li><a class="link" href={school.facebook} rel="noopener" target="_blank"><Icon name="facebook" size={18} />Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

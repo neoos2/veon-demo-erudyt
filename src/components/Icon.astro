@@ -1,0 +1,14 @@
+---
+// Line icons, 1.5 px stroke, colour of the text (concept §5 «Іконки»). Decorative: the link text carries the meaning.
+interface Props { name: "phone" | "telegram" | "whatsapp" | "instagram" | "facebook" | "mail" | "pin"; size?: number; }
+const { name, size = 20 } = Astro.props;
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "phone" && <path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z" />}
+  {name === "telegram" && <path d="M21 4.5 2.8 11.4c-.8.3-.7 1.4.1 1.6l4.6 1.3 1.7 5.2c.2.7 1.1.9 1.6.3l2.5-2.6 4.6 3.4c.6.4 1.4.1 1.6-.6L21.9 5.5c.2-.7-.4-1.3-.9-1ZM7.5 14.3l10.3-7.1-7.6 8.4" />}
+  {name === "whatsapp" && <><path d="M4.3 19.7 5.4 16A8.5 8.5 0 1 1 8.3 19l-4 .7Z" /><path d="M9.2 8.2c.3-.4.9-.4 1.1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5a6 6 0 0 0 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.8 0 1.1-.9.8-2.1 1-3.2.5a8.3 8.3 0 0 1-3.9-3.9c-.5-1.1-.3-2.3.5-3.2Z" /></>}
+  {name === "instagram" && <><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="3.8" /><path d="M17 7h.01" /></>}
+  {name === "facebook" && <path d="M14.5 20.5v-7h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5v7" />}
+  {name === "mail" && <><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>}
+  {name === "pin" && <><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></>}
+</svg>

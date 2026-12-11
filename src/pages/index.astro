@@ -1,0 +1,70 @@
+---
+// Homepage of Школа Ерудит (design/concept.md): a well-made school book. Sections in the order of veon-concept `sections`.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import PageMargin from "../components/PageMargin.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Rules from "../components/sections/Rules.astro";
+import Learning from "../components/sections/Learning.astro";
+import Transport from "../components/sections/Transport.astro";
+import Week from "../components/sections/Week.astro";
+import Admission from "../components/sections/Admission.astro";
+import Colophon from "../components/sections/Colophon.astro";
+import { school } from "../data/school";
+import "../styles/site.css";
+
+const title = "Школа Ерудит — приватна школа у Львові, 1–11 класи";
+const description = "Класична освіта, форма і чіткі правила, 500 сторінок читання за чверть, три мови, безкоштовний підвіз із 16 сіл. Львів, вул. Зелена, 95а.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: school.name,
+  description,
+  telephone: "+380962432465",
+  email: school.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Зелена, 95а",
+    addressLocality: "Львів",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "18:00",
+  },
+  sameAs: [school.instagram, school.facebook],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+
+  <Hero />
+
+  <div class="book">
+    <Rules />
+    <PageMargin />
+    <div class="book__pages">
+      <Learning />
+      <Transport />
+      <Week />
+      <Admission />
+    </div>
+  </div>
+
+  <Colophon />
+
+  <footer slot="footer" class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 {school.name}</p>
+      <a class="link" href="#top">На початок</a>
+    </div>
+  </footer>
+  <MobileBar slot="footer" />
+</Base>
+
+<script src="../scripts/page.ts"></script>
